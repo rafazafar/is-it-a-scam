@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is It a Scam? - AI Scam Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Is It a Scam?</h1>
+      <p class="subtitle">AI-powered scam detection using GLM-4.6</p>
+    </header>
+
+    <main>
+      <div class="input-section">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="image">📷 Upload Image</button>
+          <button class="tab-button" data-tab="text">📝 Text/Link</button>
+        </div>
+
+        <!-- Image Upload Tab -->
+        <div class="tab-content active" id="image-tab">
+          <div class="upload-area" id="upload-area">
+            <div class="upload-icon">📤</div>
+            <p class="upload-text">Drag & drop an image here or click to browse</p>
+            <p class="upload-hint">Supports: JPG, PNG, GIF, WEBP (Max 10MB)</p>
+            <input type="file" id="file-input" accept="image/*" hidden>
+          </div>
+          <div class="preview-area" id="preview-area" style="display: none;">
+            <img id="preview-image" alt="Preview">
+            <button class="remove-btn" id="remove-image">✕ Remove</button>
+          </div>
+          <button class="analyze-btn" id="analyze-image-btn" disabled>Analyze Image</button>
+        </div>
+
+        <!-- Text/Link Tab -->
+        <div class="tab-content" id="text-tab">
+          <textarea
+            id="text-input"
+            placeholder="Paste a suspicious link, message, or text here...&#10;&#10;Example:&#10;- URLs from emails or SMS&#10;- Social media messages&#10;- Offers that seem too good to be true&#10;- Payment requests"
+            rows="8"
+          ></textarea>
+          <button class="analyze-btn" id="analyze-text-btn" disabled>Analyze Text</button>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="results-section" id="results-section" style="display: none;">
+        <h2>Analysis Results</h2>
+
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-status" id="result-status"></div>
+            <div class="result-probability" id="result-probability"></div>
+          </div>
+
+          <div class="result-body">
+            <h3>Analysis</h3>
+            <p id="result-reasoning"></p>
+
+            <div id="indicators-section" style="display: none;">
+              <h3>Scam Indicators Found</h3>
+              <ul id="indicators-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Analyzing with GLM-4.6...</p>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" id="error-message" style="display: none;"></div>
+    </main>
+
+    <footer>
+      <p>Powered by z.ai GLM-4.6 | Scam detection threshold: 30%</p>
+      <p class="disclaimer">This is an AI-powered tool. Always use your best judgment and verify with official sources.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
